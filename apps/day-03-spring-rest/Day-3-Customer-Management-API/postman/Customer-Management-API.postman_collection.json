@@ -1,0 +1,43 @@
+{
+  "info": {
+    "name": "Day 3 - Customer Management API",
+    "description": "Basic CRUD requests for the Day 3 Spring Boot training project.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "customerId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Create customer",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Himesh\",\n  \"email\": \"himesh@example.com\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/customers"
+      }
+    },
+    {
+      "name": "Get all customers",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/customers" }
+    },
+    {
+      "name": "Get customer by ID",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/customers/{{customerId}}" }
+    },
+    {
+      "name": "Update customer",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Himesh Reddy\",\n  \"email\": \"himeshreddy@example.com\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/customers/{{customerId}}"
+      }
+    },
+    {
+      "name": "Delete customer",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/customers/{{customerId}}" }
+    }
+  ]
+}
