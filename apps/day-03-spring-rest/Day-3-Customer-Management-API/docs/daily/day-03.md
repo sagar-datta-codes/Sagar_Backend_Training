@@ -1,53 +1,47 @@
-# Day 03 Learning Log - Spring Core and REST Service Skeleton
+# Day 03 – Spring Core and REST API
 
 **Project:** Customer Management API  
-**Stack:** Java 21, Spring Boot 4.1.2, Maven  
-**Storage:** In-memory `HashMap`
+**Technologies:** Java 21, Spring Boot, Maven
 
-## Concepts covered
+## What I learned
 
-- IoC: Spring manages object creation and wiring.
-- Beans: objects managed by the Spring container.
-- Constructor injection: dependencies are passed through constructors.
-- Layered architecture: controller -> service -> repository.
-- Controllers: map HTTP requests to application methods.
-- DTOs: separate request data from response data.
-- `application.properties`: application name and server port.
+- **IoC:** Spring manages the creation of objects.
+- **Beans:** Objects managed by the Spring container.
+- **Constructor Injection:** Passing dependencies through constructors.
+- **Layered Architecture:** Separating code into Controller, Service and Repository layers.
+- **REST API:** Handling HTTP requests using GET, POST, PUT and DELETE.
+- **DTOs:** Using separate classes for request and response data.
+- **Application Properties:** Configuring application settings.
 
-## Task
+## What I implemented
 
-Implement customer create, list, get-by-ID, update, and delete operations with request/response DTOs and in-memory storage.
+Created a Customer Management REST API using Spring Boot.
 
-## Design decisions
+The application supports:
+- Adding a new customer.
+- Retrieving all customers.
+- Retrieving a customer by ID.
+- Updating customer details.
+- Deleting a customer.
 
-- Used Java records for the internal model and DTOs.
-- Used a `HashMap<Long, Customer>` in the repository; no database is used.
-- Used constructor injection in the controller and service; no field injection.
-- Returned 201 for create, 200 for reads/updates, 204 for delete, and 404 for unknown IDs.
-- Added Swagger UI through springdoc-openapi.
+## Implementation details
 
-## Verification record - fill after running locally
+- Used Java records for the model and DTOs.
+- Used `HashMap` for in-memory customer storage.
+- Followed Controller → Service → Repository architecture.
+- Used constructor injection instead of field injection.
+- Added request validation using `@NotBlank` and `@Email`.
+- Handled customers that are not found using HTTP 404.
+- Added Swagger UI for API documentation.
 
-- [ ] `mvn test` passes.
-- [ ] POST creates a customer (201).
-- [ ] GET list and GET by ID work (200).
-- [ ] PUT updates a customer (200).
-- [ ] DELETE removes a customer (204).
-- [ ] Unknown ID returns 404.
-- [ ] Swagger UI and `/v3/api-docs` open.
-- [ ] Git diff reviewed; no field injection.
+## Testing and execution
 
-**Self-quiz score:** ___ / 5  
-**Git commit / PR:** ____________________  
-**CI link:** ____________________  
-**Blockers and attempts:** ____________________  
-**Next step:** ____________________
+- Ran `mvn clean test` successfully. All 4 service tests passed.
+- Started the Spring Boot application successfully.
+- Opened Swagger UI to view the available API endpoints.
 
+## What I understood
 
-## Review improvements
+I learned how Spring Boot manages dependencies and how different layers work together to handle an API request. I also understood how DTOs separate incoming request data from application data.
 
-- Added `spring-boot-starter-validation` to the Maven dependencies.
-- Added `@NotBlank` and `@Email` constraints to `CustomerRequest`.
-- Added `@Valid` to POST and PUT request bodies so invalid input is rejected with HTTP 400.
-- Confirmed the service uses `ResponseStatusException(HttpStatus.NOT_FOUND, ...)` for missing customer IDs, which maps to HTTP 404.
-- Local execution (`mvn test` and live HTTP requests) must still be completed on the learner's machine before claiming runtime verification.
+**Next:** Practice testing the CRUD endpoints and understand the complete request flow from Controller to Repository.
